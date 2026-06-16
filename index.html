@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guías Gratuitas de Menopausia | Dr. José Meseguer</title>
-<meta name="description" content="5 guías gratuitas basadas en evidencia sobre menopausia. Descargalas gratis — del Dr. José Meseguer, ginecólogo especialista en menopausia.">
+<meta name="description" content="5 guías gratuitas basadas en evidencia sobre menopausia, del Dr. José Meseguer, ginecólogo con formación dedicada en menopausia. Acceso directo, sin registro.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -58,6 +58,8 @@
     padding: 8px 18px;
     border-radius: 4px;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
     transition: background 0.18s;
   }
   .header-cta:hover { background: var(--terracota); }
@@ -80,7 +82,6 @@
     background: radial-gradient(circle, rgba(232,134,106,0.12) 0%, transparent 65%);
     pointer-events: none;
   }
-  /* decorative lines */
   .hero::after {
     content: '';
     position: absolute;
@@ -128,7 +129,7 @@
     color: rgba(255,255,255,0.6);
     font-size: clamp(14px, 2vw, 16px);
     line-height: 1.65;
-    max-width: 520px;
+    max-width: 540px;
     margin: 0 auto 40px;
     animation: fadeDown 0.6s 0.2s ease both;
   }
@@ -356,7 +357,9 @@
   }
   .featured-info { flex: 1; }
   .featured-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     background: var(--salmon);
     color: white;
     font-size: 10px;
@@ -366,6 +369,17 @@
     padding: 3px 10px;
     border-radius: 2px;
     margin-bottom: 8px;
+  }
+  .featured-tag .pulse {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 0 0 rgba(255,255,255,0.8);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+    70%  { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
   }
   .featured-name {
     font-size: clamp(18px, 3vw, 22px);
@@ -494,6 +508,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 12px;
+    position: relative;
   }
   .consult-title {
     font-size: clamp(20px, 4vw, 28px);
@@ -501,6 +516,7 @@
     color: white;
     line-height: 1.25;
     margin-bottom: 12px;
+    position: relative;
   }
   .consult-title em { color: var(--salmon); font-style: italic; }
   .consult-desc {
@@ -509,6 +525,7 @@
     line-height: 1.6;
     max-width: 440px;
     margin: 0 auto 28px;
+    position: relative;
   }
   .consult-btn {
     display: inline-flex;
@@ -522,6 +539,9 @@
     padding: 15px 32px;
     border-radius: 8px;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
     transition: all 0.18s;
   }
   .consult-btn:hover { background: var(--terracota); transform: translateY(-2px); }
@@ -551,7 +571,75 @@
     font-size: 12px;
   }
 
+  /* ── MODAL · MENÚ DE MODALIDAD ────────────────── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,26,26,0.55);
+    backdrop-filter: blur(3px);
+    z-index: 200;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .overlay.on { display: flex; }
+  .modal {
+    background: var(--crema);
+    border-radius: 18px;
+    max-width: 460px; width: 100%;
+    padding: 30px;
+    position: relative;
+    animation: pop 0.25s ease;
+  }
+  @keyframes pop {
+    from { opacity:0; transform: translateY(12px) scale(0.98); }
+    to   { opacity:1; transform: none; }
+  }
+  .modal h3 { font-size: 22px; font-weight: 900; letter-spacing: -0.4px; color: var(--negro); }
+  .modal .sub { font-size: 14px; color: var(--gris); margin: 6px 0 22px; }
+  .opt {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: var(--negro);
+    background: white; border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .opt:hover { border-color: var(--salmon); transform: translateX(3px); }
+  .opt .oi {
+    flex: none; width: 42px; height: 42px;
+    border-radius: 12px; background: var(--crema);
+    display: grid; place-items: center; color: var(--terracota);
+  }
+  .opt .oi svg { width: 22px; height: 22px; }
+  .opt b { font-size: 15px; display: block; }
+  .opt small { font-size: 12.5px; color: var(--gris); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    border: none; background: var(--gris-light);
+    width: 34px; height: 34px; border-radius: 50%;
+    cursor: pointer; font-size: 18px; color: var(--gris);
+  }
+
   /* ── RESPONSIVE ───────────────────────────────── */
+  /* ── TMT NEWSLETTER SIGNUP ───────────────────── */
+  .tmt-card{
+    background:#fff;border:1.5px solid rgba(0,0,0,0.07);border-radius:14px;
+    padding:36px 30px;text-align:center;margin-top:40px;
+  }
+  .tmt-logo{font-weight:700;font-style:italic;font-size:clamp(20px,3.4vw,26px);color:var(--negro);display:inline-flex;align-items:center;line-height:1;margin-bottom:16px;}
+  .tmt-logo .box{background:var(--salmon);color:#fff;font-style:italic;font-weight:700;padding:2px 7px;border-radius:4px;margin:0 1px;}
+  .tmt-h{font-size:clamp(20px,3.2vw,26px);font-weight:900;letter-spacing:-.4px;margin-bottom:8px;color:var(--negro);}
+  .tmt-p{font-size:14px;color:var(--gris);max-width:480px;margin:0 auto 22px;line-height:1.6;}
+  .tmt-form{max-width:480px;margin:0 auto;}
+  .tmt-errors{list-style:none;margin:0 0 12px;padding:0;color:var(--terracota);font-size:13px;font-weight:600;}
+  .tmt-errors:empty{display:none;}
+  .tmt-fields{display:flex;gap:10px;flex-wrap:wrap;}
+  .tmt-input{flex:1 1 220px;min-width:0;font-family:'Poppins',sans-serif;font-size:15px;padding:14px 16px;border:1.5px solid rgba(0,0,0,0.12);border-radius:10px;background:var(--crema);color:var(--negro);}
+  .tmt-input:focus{outline:none;border-color:var(--salmon);box-shadow:0 0 0 3px rgba(232,134,106,.25);}
+  .tmt-btn{flex:0 0 auto;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:#fff;background:var(--negro);padding:14px 24px;border-radius:10px;transition:background .18s,transform .15s;}
+  .tmt-btn:hover{background:var(--salmon);transform:translateY(-1px);}
+  .tmt-fine{font-size:12.5px;color:var(--gris);margin:14px 0 0;}
+  @media(max-width:520px){.tmt-fields{flex-direction:column;}.tmt-btn{width:100%;}}
+
   @media (max-width: 600px) {
     .hero { padding: 52px 20px 60px; }
     .guides-section { padding: 48px 16px 64px; }
@@ -565,6 +653,9 @@
     .consult-block { padding: 32px 20px; }
     .header { padding: 14px 20px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -572,17 +663,17 @@
 <!-- HEADER -->
 <header class="header">
   <div class="header-brand">@tuginejose</div>
-  <a href="https://app.hulivida.com/citas/jose-pablo-meseguer-wong_5a89d3?clid=27235" target="_blank" class="header-cta">Agendar consulta</a>
+  <button class="header-cta" onclick="openModal()">Agendar consulta</button>
 </header>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-tag">Recurso gratuito</div>
   <h1>Todo lo que nadie<br>te explicó sobre<br><em>la menopausia</em></h1>
-  <p class="hero-sub">5 guías basadas en evidencia, escritas por un especialista en menopausia — en lenguaje que podés entender. Gratis, para vos.</p>
+  <p class="hero-sub">5 guías basadas en evidencia, escritas por un ginecólogo con formación dedicada en menopausia — en lenguaje que podés entender. Gratis, para vos.</p>
   <div class="hero-pills">
     <span class="hero-pill">Sin registro</span>
-    <span class="hero-pill">Descarga directa</span>
+    <span class="hero-pill">Acceso directo</span>
     <span class="hero-pill">Basadas en evidencia</span>
     <span class="hero-pill">Dr. José Meseguer</span>
   </div>
@@ -602,19 +693,20 @@
     <div class="section-line"></div>
   </div>
   <h2 class="section-title">Tus guías <em>gratuitas</em></h2>
-  <p class="section-desc">Descargalas todas — cada una cubre un aspecto diferente de la menopausia que merece atención.</p>
+  <p class="section-desc">Empezá por la guía principal interactiva — las demás cubren cada aspecto de la menopausia que merece atención.</p>
 
   <div class="guides-grid">
 
-    <!-- GUÍA 1 — DESTACADA -->
-    <a href="https://drive.google.com/file/d/1hyIEPZwZUu6FnCBQeMvv2d8GcJR4zjth/view?usp=share_link" target="_blank" class="guide-card featured">
+    <!-- GUÍA 1 — DESTACADA · INTERACTIVA -->
+    <!-- Guía principal interactiva: "Entendiendo Mi Menopausia" -->
+    <a href="https://drjosemeseguer.github.io/entendiendomimenopausia/" target="_blank" class="guide-card featured">
       <div class="featured-inner">
         <div class="featured-icon">📖</div>
         <div class="featured-info">
-          <div class="featured-tag">Guía principal · Empezá aquí</div>
-          <div class="featured-name">Menopausia: lo que <em>toda mujer</em> debería saber</div>
-          <div class="featured-desc">10 preguntas frecuentes respondidas con honestidad: qué es la menopausia, cuándo empieza, la terapia hormonal, qué pasa si no te tratás, cuándo buscar especialista.</div>
-          <div class="featured-btn">📥 Descargar gratis <span>→</span></div>
+          <div class="featured-tag"><span class="pulse"></span>Guía principal · Interactiva</div>
+          <div class="featured-name">Entendiendo <em>Mi Menopausia</em></div>
+          <div class="featured-desc">Una guía interactiva con gráficos que podés mover: qué es la menopausia, por qué pasa, los 10 síntomas más comunes, si necesitás tratamiento y la terapia hormonal explicada con la ciencia al día.</div>
+          <div class="featured-btn">Abrir guía interactiva <span>→</span></div>
         </div>
       </div>
     </a>
@@ -685,6 +777,25 @@
 
   </div><!-- /.guides-grid -->
 
+  <!-- TMT NEWSLETTER -->
+  <div class="tmt-card">
+    <div class="tmt-logo"><span style="font-style:italic">The&nbsp;</span><span class="box">Meno</span><span style="font-style:italic">pause&nbsp;Times</span></div>
+    <h3 class="tmt-h">¿Querés que te avise cuándo sale algo nuevo?</h3>
+    <p class="tmt-p">Suscribite a mi newsletter: cada quince días, una edición corta sobre menopausia basada en evidencia — y sos la primera en enterarte cuando publico una guía nueva.</p>
+    <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <form action="https://app.kit.com/forms/9424124/subscriptions" method="post"
+          class="seva-form formkit-form tmt-form" data-sv-form="9424124" data-uid="b37cb7d4f1"
+          data-format="inline" data-version="5"
+          data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"¡Bienvenida! Tu primera edición llega pronto.","redirect_url":""},"return_visitor":{"action":"show"}}}'>
+      <ul class="tmt-errors" data-element="errors" data-group="alert"></ul>
+      <div class="tmt-fields" data-element="fields">
+        <input class="tmt-input" name="email_address" type="email" required aria-label="Correo electrónico" placeholder="Tu correo electrónico">
+        <button class="tmt-btn" data-element="submit"><span>Suscribirme gratis</span></button>
+      </div>
+    </form>
+    <p class="tmt-fine">Sin spam. Cancelás cuando querás.</p>
+  </div>
+
   <!-- DIVIDER -->
   <div class="divider">
     <div class="divider-line"></div>
@@ -698,7 +809,7 @@
     <div>
       <div class="doctor-name">Dr. José Meseguer</div>
       <div class="doctor-cred">
-        Ginecólogo · Menopausia y Perimenopausia<br>
+        Ginecólogo con formación dedicada en menopausia y perimenopausia<br>
         <strong>Fellow WHAM · Harvard Medical School</strong><br>
         Miembro activo · The Menopause Society
       </div>
@@ -713,10 +824,8 @@
   <div class="consult-block">
     <div class="consult-eyebrow">¿Lista para el siguiente paso?</div>
     <div class="consult-title">Las guías son el inicio.<br><em>Tu consulta</em> es el plan.</div>
-    <p class="consult-desc">Cada mujer es diferente. Lo que le funciona a tu vecina puede no ser lo correcto para vos. Una consulta especializada te da un plan hecho exactamente para tu caso.</p>
-    <a href="https://app.hulivida.com/citas/jose-pablo-meseguer-wong_5a89d3?clid=27235" target="_blank" class="consult-btn">
-      📅 Agendar mi consulta
-    </a>
+    <p class="consult-desc">Cada mujer es diferente. Lo que le funciona a tu vecina puede no ser lo correcto para vos. Una consulta dedicada te da un plan hecho exactamente para tu caso.</p>
+    <button class="consult-btn" onclick="openModal()">📅 Agendar mi consulta</button>
   </div>
 
 </section>
@@ -727,6 +836,39 @@
   <div class="footer-brand">@tuginejose</div>
   <div class="footer-tagline">Bochornos, hormonas y todo lo que nadie te explicó · tuginejose.com</div>
 </footer>
+
+<!-- MODAL: MENÚ DE MODALIDAD -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Elegí tu modalidad de consulta">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+    <h3>Elegí tu modalidad</h3>
+    <p class="sub">Te llevamos directo a WhatsApp con un mensaje ya escrito.</p>
+
+    <a class="opt" target="_blank" rel="noopener"
+       href="https://wa.me/50685983200?text=Hola%2C%20vi%20tus%20gu%C3%ADas%20de%20menopausia%20y%20quiero%20agendar%20mi%20consulta%20presencial%20en%20Santo%20Domingo%20de%20Heredia.">
+      <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span><b>Presencial · Santo Domingo de Heredia</b><small>Clínica Hábitat Materno Infantil</small></span>
+    </a>
+
+    <a class="opt" target="_blank" rel="noopener"
+       href="https://wa.me/50683663773?text=Hola%2C%20vi%20tus%20gu%C3%ADas%20de%20menopausia%20y%20quiero%20agendar%20mi%20consulta%20presencial%20en%20Bel%C3%A9n%20de%20Heredia.">
+      <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span><b>Presencial · Belén de Heredia</b><small>Clínica PerteneSer</small></span>
+    </a>
+
+    <a class="opt" target="_blank" rel="noopener"
+       href="https://wa.me/50672987401?text=Hola%2C%20vi%20tus%20gu%C3%ADas%20de%20menopausia%20y%20quiero%20agendar%20mi%20consulta%20virtual.">
+      <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <span><b>Virtual · desde donde estés</b><small>Consulta por videollamada</small></span>
+    </a>
+  </div>
+</div>
+
+<script>
+  function openModal(){document.getElementById('overlay').classList.add('on');document.body.style.overflow='hidden';}
+  function closeModal(){document.getElementById('overlay').classList.remove('on');document.body.style.overflow='';}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+</script>
 
 </body>
 </html>
